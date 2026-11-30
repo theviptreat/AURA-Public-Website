@@ -222,6 +222,14 @@ function WebAppShowcase({ locale }) {
       <div className="laptop-shadow" aria-hidden="true"/>
     </div>
     <p className="showcase-caption">{tr(locale, 'A CLOSER LOOK INSIDE AURA', 'AURA के अंदर की एक झलक')}</p>
+    <div className="showcase-actions" aria-label={tr(locale, 'Open or install the AURA Web App', 'AURA वेब ऐप खोलें या इंस्टॉल करें')}>
+      <a className="showcase-action" href="https://app.aurasports.in" target="_blank" rel="noopener noreferrer">
+        {tr(locale, 'OPEN WEB APP', 'वेब ऐप खोलें')}
+      </a>
+      <a className="showcase-action showcase-action-install" href="https://app.aurasports.in" target="_blank" rel="noopener noreferrer">
+        {tr(locale, 'INSTALL WEB APP', 'वेब ऐप इंस्टॉल करें')}
+      </a>
+    </div>
   </div>;
 }
 
