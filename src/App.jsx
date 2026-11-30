@@ -167,6 +167,7 @@ const webAppSlides = [
 function WebAppShowcase({ locale }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const [installHelpOpen, setInstallHelpOpen] = useState(false);
   const pointerStart = useRef(null);
   const dragDistance = useRef(0);
   const slideCount = webAppSlides.length;
@@ -226,10 +227,25 @@ function WebAppShowcase({ locale }) {
       <a className="showcase-action" href="https://app.aurasports.in" target="_blank" rel="noopener noreferrer">
         {tr(locale, 'OPEN WEB APP', 'वेब ऐप खोलें')}
       </a>
-      <a className="showcase-action showcase-action-install" href="https://app.aurasports.in" target="_blank" rel="noopener noreferrer">
+      <button className="showcase-action showcase-action-install" type="button" onClick={() => setInstallHelpOpen(true)}>
         {tr(locale, 'INSTALL WEB APP', 'वेब ऐप इंस्टॉल करें')}
-      </a>
+      </button>
     </div>
+    {installHelpOpen && <div className="install-help-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setInstallHelpOpen(false); }}>
+      <section className="install-help-dialog" role="dialog" aria-modal="true" aria-labelledby="install-help-title">
+        <button className="install-help-close" type="button" aria-label={tr(locale, 'Close installation help', 'इंस्टॉल सहायता बंद करें')} onClick={() => setInstallHelpOpen(false)}>×</button>
+        <span className="eyebrow">{tr(locale, 'AURA WEB APP', 'AURA वेब ऐप')}</span>
+        <h3 id="install-help-title">{tr(locale, 'Install AURA on your device', 'अपने डिवाइस पर AURA इंस्टॉल करें')}</h3>
+        <div className="install-help-steps">
+          <div><strong>{tr(locale, 'Android · Chrome', 'Android · Chrome')}</strong><p>{tr(locale, 'Open AURA, tap the browser menu (⋮), then choose “Install app” or “Add to Home screen”.', 'AURA खोलें, ब्राउज़र मेनू (⋮) पर टैप करें और “Install app” या “Add to Home screen” चुनें।')}</p></div>
+          <div><strong>{tr(locale, 'iPhone · Safari', 'iPhone · Safari')}</strong><p>{tr(locale, 'Open AURA in Safari, tap Share, then choose “Add to Home Screen”.', 'Safari में AURA खोलें, Share पर टैप करें और “Add to Home Screen” चुनें।')}</p></div>
+          <div><strong>{tr(locale, 'Desktop · Chrome / Edge', 'Desktop · Chrome / Edge')}</strong><p>{tr(locale, 'Open AURA and use the install icon in the address bar, or choose “Install AURA” from the browser menu.', 'AURA खोलें और address bar में install आइकन या ब्राउज़र मेनू में “Install AURA” चुनें।')}</p></div>
+        </div>
+        <a className="showcase-action install-help-open" href="https://app.aurasports.in" target="_blank" rel="noopener noreferrer">
+          {tr(locale, 'OPEN AURA TO CONTINUE', 'आगे बढ़ने के लिए AURA खोलें')}
+        </a>
+      </section>
+    </div>}
   </div>;
 }
 
