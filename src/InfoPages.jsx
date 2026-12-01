@@ -28,8 +28,8 @@ function ContactPage({ locale }) {
     <section className="container info-content contact-content"><div className="info-copy"><span className="eyebrow">{tr(locale, 'Get in touch', 'संपर्क करें')}</span><h2>{tr(locale, 'How can we help?', 'हम आपकी क्या मदद कर सकते हैं?')}</h2>
       <p>{tr(locale, 'Choose the right email address and our team will be able to direct your enquiry.', 'अपनी आवश्यकता के अनुसार सही ईमेल चुनें, हमारी टीम आपकी बात संबंधित विभाग तक पहुँचा सकेगी।')}</p>
     </div><div className="contact-email-list">
-      <div className="contact-email-card"><span className="eyebrow">{tr(locale, 'BUSINESS ENQUIRIES', 'व्यावसायिक पूछताछ')}</span><a href="mailto:business.aurasports@gmail.com">business.aurasports@gmail.com</a></div>
-      <div className="contact-email-card"><span className="eyebrow">{tr(locale, 'CUSTOMER SUPPORT', 'ग्राहक सहायता')}</span><a href="mailto:customercare.aurasports@gmail.com">customercare.aurasports@gmail.com</a></div>
+      <div className="contact-email-card"><span className="eyebrow">{tr(locale, 'BUSINESS ENQUIRIES', 'व्यावसायिक पूछताछ')}</span><a href="mailto:business@aurasports.in">business@aurasports.in</a></div>
+      <div className="contact-email-card"><span className="eyebrow">{tr(locale, 'CUSTOMER SUPPORT', 'ग्राहक सहायता')}</span><a href="mailto:care@aurasports.in">care@aurasports.in</a></div>
     </div></section>
   </main>;
 }
@@ -96,7 +96,7 @@ const legalPages = {
       ]},
       { heading: ['12. Contact Us', '12. हमसे संपर्क करें'], paragraphs: [
         ['For privacy-related questions, concerns or requests, please contact:', 'गोपनीयता से जुड़े प्रश्नों, चिंताओं या अनुरोधों के लिए संपर्क करें:'],
-        ['Email: customercare.aurasports@gmail.com', 'ईमेल: customercare.aurasports@gmail.com']
+        ['Email: care@aurasports.in', 'ईमेल: care@aurasports.in']
       ]}
     ]
   },
@@ -165,7 +165,7 @@ const legalPages = {
       ]},
       { heading: ['11. Contact Us', '11. हमसे संपर्क करें'], paragraphs: [
         ['For questions or concerns regarding these Terms, please contact:', 'इन शर्तों के संबंध में प्रश्नों या चिंताओं के लिए, कृपया संपर्क करें:'],
-        ['Email: customercare.aurasports@gmail.com', 'ईमेल: customercare.aurasports@gmail.com']
+        ['Email: care@aurasports.in', 'ईमेल: care@aurasports.in']
       ], closing: ['These Terms apply to the AURA website in its current form and may be revised if new features, services or functionalities are introduced.', 'ये शर्तें अपने वर्तमान स्वरूप में AURA वेबसाइट पर लागू होती हैं और यदि नई विशेषताएं, सेवाएं या कार्यक्षमताएं शुरू की जाती हैं तो इन्हें संशोधित किया जा सकता है।']}
     ]
   },
@@ -222,7 +222,7 @@ const legalPages = {
       ]},
       { heading: ['9. Contact Us', '9. हमसे संपर्क करें'], paragraphs: [
         ['For questions or concerns regarding this Disclaimer, please contact:', 'इस अस्वीकरण के संबंध में प्रश्नों या चिंताओं के लिए, कृपया संपर्क करें:'],
-        ['Email: customercare.aurasports@gmail.com', 'ईमेल: customercare.aurasports@gmail.com']
+        ['Email: care@aurasports.in', 'ईमेल: care@aurasports.in']
       ], closing: ['This Disclaimer applies to the AURA website in its current form and may be revised if new features, services or functionalities are introduced.', 'यह अस्वीकरण अपने वर्तमान स्वरूप में AURA वेबसाइट पर लागू होता है और यदि नई विशेषताएं, सेवाएं या कार्यक्षमताएं शुरू की जाती हैं तो इसे संशोधित किया जा सकता है।']}
     ]
   }
