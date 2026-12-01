@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - feature/webapp-desktop-showcase
+      - chore/update-contact-email-addresses
   pull_request:
     branches:
       - main
