@@ -414,8 +414,8 @@ function Footer({ locale = 'en', showFooterAd = false }) {
       id: 'connect',
       title: tr(locale, 'Connect', 'संपर्क'),
       links: [
-        { label: tr(locale, 'Customer Support', 'ग्राहक सहायता'), href: 'mailto:customercare.aurasports@gmail.com' },
-        { label: tr(locale, 'Business with AURA', 'AURA के साथ व्यवसाय'), href: 'mailto:business.aurasports@gmail.com' },
+        { label: tr(locale, 'Customer Support', 'ग्राहक सहायता'), href: 'mailto:care@aurasports.in' },
+        { label: tr(locale, 'Business with AURA', 'AURA के साथ व्यवसाय'), href: 'mailto:business@aurasports.in' },
       ],
     },
     {
