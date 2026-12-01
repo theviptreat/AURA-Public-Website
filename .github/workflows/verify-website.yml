@@ -1,10 +1,12 @@
 name: Verify website
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
       - feature/webapp-desktop-showcase
+      - chore/update-contact-email-addresses
   pull_request:
     branches:
       - main
