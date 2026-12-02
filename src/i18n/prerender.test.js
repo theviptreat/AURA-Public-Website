@@ -7,16 +7,16 @@ const template = '<!doctype html><html lang="en"><head><meta name="description" 
 test('English localized documents contain crawlable English metadata', () => {
   const html = buildLocalizedDocument(template, '/about', 'en');
   assert.match(html, /<html lang="en">/);
-  assert.match(html, /<title>About AURA Sport<\/title>/);
-  assert.match(html, /name="description" content="Learn about AURA Sport and its cricket editorial approach\."/);
+  assert.match(html, /<title>About AURA — Beyond the Game<\/title>/);
+  assert.match(html, /name="description" content="Discover AURA’s perspective on cricket, shaped by skill, strategy, observation, research and patience\."/);
   assert.match(html, /property="og:locale" content="en_US"/);
 });
 
 test('Hindi localized documents contain crawlable Hindi metadata', () => {
   const html = buildLocalizedDocument(template, '/about', 'hi');
   assert.match(html, /<html lang="hi-IN">/);
-  assert.match(html, /<title>AURA Sport के बारे में<\/title>/);
-  assert.match(html, /name="description" content="AURA Sport और क्रिकेट के प्रति उसके संपादकीय दृष्टिकोण के बारे में जानें।"/);
+  assert.match(html, /<title>AURA के बारे में — खेल से कहीं आगे<\/title>/);
+  assert.match(html, /name="description" content="कौशल, रणनीति, निरीक्षण, शोध और धैर्य से बने क्रिकेट के प्रति AURA के नज़रिए को जानें।"/);
   assert.match(html, /property="og:locale" content="hi_IN"/);
 });
 
