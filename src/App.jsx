@@ -496,10 +496,7 @@ export default function App() {
   const locale = resolvedRoute.locale;
   const path = resolvedRoute.pathname;
   const metadata = {
-    '/': [['AURA Sports — Beyond the Game', 'Discover AURA Sports: a deeper perspective on cricket, built on skill, strategy, research and patience.'], ['AURA Sports — खेल से कहीं आगे', 'AURA Sports को जानें: कौशल, रणनीति, शोध और धैर्य पर आधारित क्रिकेट को समझने का एक गहरा नज़रिया।']],
-    '/match-preview': [['Cricket Match Previews | AURA Sports', 'Explore cricket match previews from AURA Sports.'], ['क्रिकेट मैच पूर्वावलोकन | AURA Sports', 'AURA Sports पर देखें आने वाले क्रिकेट मैचों का पूर्वावलोकन।']],
-    '/analysis': [['Cricket Analysis | AURA Sports', 'Read thoughtful cricket analysis and perspectives from AURA Sports.'], ['क्रिकेट विश्लेषण | AURA Sports', 'AURA Sports पर पढ़ें क्रिकेट का विश्लेषण और विशेषज्ञ विचार।']],
-    '/knowledge': [['Cricket Knowledge | AURA Sports', 'Understand cricket rules, formats and tactics with AURA Sports.'], ['क्रिकेट ज्ञान | AURA Sports', 'AURA Sports के साथ क्रिकेट के नियम, प्रारूप और रणनीतियाँ समझें।']],
+    '/': [['AURA Sports — Beyond the Game', 'Explore cricket insights, match analysis and team-researched cricket predictions from AURA Sports, shaped by skill, strategy, research and patience.'], ['AURA Sports — खेल से कहीं आगे', 'AURA Sports के साथ क्रिकेट की गहरी समझ, मैच विश्लेषण और टीम द्वारा शोध पर आधारित क्रिकेट पूर्वानुमान जानें।']],
     '/about': [['About AURA — Beyond the Game', 'Discover AURA’s perspective on cricket, shaped by skill, strategy, observation, research and patience.'], ['AURA के बारे में — खेल से कहीं आगे', 'कौशल, रणनीति, निरीक्षण, शोध और धैर्य से बने क्रिकेट के प्रति AURA के नज़रिए को जानें।']],
     '/contact': [['Contact & Help | AURA Sports', 'Find information about contacting AURA Sports and getting support.'], ['संपर्क और सहायता | AURA Sports', 'AURA Sports से संपर्क और सहायता पाने की जानकारी।']],
     '/privacy-policy': [['Privacy Policy | AURA Sports', 'Read the AURA Sports website privacy policy.'], ['गोपनीयता नीति | AURA Sports', 'AURA Sports वेबसाइट की गोपनीयता नीति पढ़ें।']],
