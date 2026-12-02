@@ -124,13 +124,13 @@ export function buildLocalizedDocument(template, route, locale) {
     '<meta name="twitter:card" content="summary" />',
     `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
-  ].join('\\n    ');
+  ].join('\n    ');
   const html = template
     .replace('<html lang="en">', `<html lang="${lang}"`)
-    .replace(/<title>[^<]*<\\/title>/, `<title>${escapeHtml(title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*"\\s*\\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
-    .replace('</head>', `  ${headMetadata}\\n  </head>`);
-  return route === '/' ? html : html.replace(/<link id="hero-image-preload"[^>]*>\\s*/, '');
+    .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
+    .replace('</head>', `  ${headMetadata}\n  </head>`);
+  return route === '/' ? html : html.replace(/<link id="hero-image-preload"[^>]*>\s*/, '');
 }
 
 export async function prerenderLocalizedRoutes() {
