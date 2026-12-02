@@ -126,7 +126,7 @@ export function buildLocalizedDocument(template, route, locale) {
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
   ].join('\n    ');
   const html = template
-    .replace('<html lang="en">', `<html lang="${lang}"`)
+    .replace('<html lang="en">', `<html lang="${lang}">`)
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
     .replace('</head>', `  ${headMetadata}\n  </head>`);
