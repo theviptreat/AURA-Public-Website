@@ -4,32 +4,32 @@ import { localizeStory } from '../src/i18n/localized-content.js';
 
 const routes = {
   '/': {
-    en: ['AURA Sports — Beyond the Game', 'Discover AURA Sports: a deeper perspective on cricket, built on skill, strategy, research and patience.'],
-    hi: ['AURA Sports — खेल से कहीं आगे', 'AURA Sports को जानें: कौशल, रणनीति, शोध और धैर्य पर आधारित क्रिकेट को समझने का एक गहरा नज़रिया।'],
+    en: ['AURA Sports — Beyond the Game', 'Explore cricket insights, match analysis and team-researched cricket predictions from AURA Sports, shaped by skill, strategy, research and patience.'],
+    hi: ['AURA Sports — खेल से कहीं आगे', 'AURA Sports के साथ क्रिकेट की गहरी समझ, मैच विश्लेषण और टीम द्वारा शोध पर आधारित क्रिकेट पूर्वानुमान जानें।'],
   },
   '/about': {
-    en: ['About AURA Sport', 'Learn about AURA Sport and its cricket editorial approach.'],
-    hi: ['AURA Sport के बारे में', 'AURA Sport और क्रिकेट के प्रति उसके संपादकीय दृष्टिकोण के बारे में जानें।'],
+    en: ['About AURA — Beyond the Game', 'Discover AURA’s perspective on cricket, shaped by skill, strategy, observation, research and patience.'],
+    hi: ['AURA के बारे में — खेल से कहीं आगे', 'कौशल, रणनीति, निरीक्षण, शोध और धैर्य से बने क्रिकेट के प्रति AURA के नज़रिए को जानें।'],
   },
   '/contact': {
-    en: ['Contact & Help | AURA Sport', 'Find information about contacting AURA Sport and getting support.'],
-    hi: ['संपर्क और सहायता | AURA Sport', 'AURA Sport से संपर्क और सहायता पाने की जानकारी।'],
+    en: ['Contact & Help | AURA Sports', 'Find information about contacting AURA Sports and getting support.'],
+    hi: ['संपर्क और सहायता | AURA Sports', 'AURA Sports से संपर्क और सहायता पाने की जानकारी।'],
   },
   '/privacy-policy': {
-    en: ['Privacy Policy | AURA Sport', 'Read the AURA Sport website privacy policy.'],
-    hi: ['गोपनीयता नीति | AURA Sport', 'AURA Sport वेबसाइट की गोपनीयता नीति पढ़ें।'],
+    en: ['Privacy Policy | AURA Sports', 'Read the AURA Sports website privacy policy.'],
+    hi: ['गोपनीयता नीति | AURA Sports', 'AURA Sports वेबसाइट की गोपनीयता नीति पढ़ें।'],
   },
   '/terms': {
-    en: ['Terms & Conditions | AURA Sport', 'Read the terms and conditions for using AURA Sport.'],
-    hi: ['नियम और शर्तें | AURA Sport', 'AURA Sport के उपयोग से जुड़े नियम और शर्तें पढ़ें।'],
+    en: ['Terms & Conditions | AURA Sports', 'Read the terms and conditions for using AURA Sports.'],
+    hi: ['नियम और शर्तें | AURA Sports', 'AURA Sports के उपयोग से जुड़े नियम और शर्तें पढ़ें।'],
   },
   '/disclaimer': {
-    en: ['Disclaimer | AURA Sport', 'Important information about AURA Sport editorial content and predictions.'],
-    hi: ['अस्वीकरण | AURA Sport', 'AURA Sport की सामग्री और पूर्वानुमानों से जुड़ी महत्वपूर्ण जानकारी।'],
+    en: ['Disclaimer | AURA Sports', 'Important information about AURA Sports editorial content and predictions.'],
+    hi: ['अस्वीकरण | AURA Sports', 'AURA Sports की सामग्री और पूर्वानुमानों से जुड़ी महत्वपूर्ण जानकारी।'],
   },
   '/download': {
-    en: ['Get the AURA Sport App', 'Find official information about downloading the AURA Sport app.'],
-    hi: ['AURA Sport ऐप डाउनलोड करें', 'AURA Sport ऐप डाउनलोड करने की आधिकारिक जानकारी।'],
+    en: ['Get the AURA Sports App', 'Find official information about downloading the AURA Sports app.'],
+    hi: ['AURA Sports ऐप डाउनलोड करें', 'AURA Sports ऐप डाउनलोड करने की आधिकारिक जानकारी।'],
   },
 };
 
@@ -105,11 +105,31 @@ export function buildLocalizedDocument(template, route, locale) {
   const [title, description] = page;
   const lang = locale === 'hi' ? 'hi-IN' : 'en';
   const localeTag = locale === 'hi' ? 'hi_IN' : 'en_US';
+  const origin = 'https://aurasports.in';
+  const localizedPath = `/${locale}${route === '/' ? '' : route}`;
+  const canonical = new URL(localizedPath, origin).href;
+  const alternateEn = new URL(`/en${route === '/' ? '' : route}`, origin).href;
+  const alternateHi = new URL(`/hi${route === '/' ? '' : route}`, origin).href;
+  const headMetadata = [
+    `<link rel="canonical" href="${canonical}" />`,
+    `<link rel="alternate" hreflang="en" href="${alternateEn}" />`,
+    `<link rel="alternate" hreflang="hi" href="${alternateHi}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${alternateEn}" />`,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    '<meta property="og:type" content="website" />',
+    `<meta property="og:url" content="${canonical}" />`,
+    `<meta property="og:locale" content="${localeTag}" />`,
+    '<meta property="og:site_name" content="AURA Sports" />',
+    '<meta name="twitter:card" content="summary" />',
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+  ].join('\n    ');
   const html = template
     .replace('<html lang="en">', `<html lang="${lang}">`)
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
-    .replace('</head>', `  <meta property="og:title" content="${escapeHtml(title)}" />\n    <meta property="og:description" content="${escapeHtml(description)}" />\n    <meta property="og:locale" content="${localeTag}" />\n  </head>`);
+    .replace('</head>', `  ${headMetadata}\n  </head>`);
   return route === '/' ? html : html.replace(/<link id="hero-image-preload"[^>]*>\s*/, '');
 }
 
