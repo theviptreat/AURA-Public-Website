@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://aurasports.in/en</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/hi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/about" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/hi/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/about" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/about" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/en/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/contact" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/hi/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/contact" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/contact" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/en/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/privacy-policy" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/hi/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/privacy-policy" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/en/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/terms" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/terms" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/hi/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/terms" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/terms" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/terms" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/en/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/disclaimer" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/hi/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/disclaimer" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/en/download</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/download" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/download" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/download" />
+  </url>
+  <url>
+    <loc>https://aurasports.in/hi/download</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aurasports.in/en/download" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://aurasports.in/hi/download" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aurasports.in/en/download" />
+  </url>
+</urlset>
