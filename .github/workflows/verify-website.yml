@@ -8,6 +8,7 @@ on:
       - feature/webapp-desktop-showcase
       - chore/update-contact-email-addresses
       - seo/homepage-keyword-optimization
+      - seo/prediction-structured-data-links
   pull_request:
     branches:
       - main

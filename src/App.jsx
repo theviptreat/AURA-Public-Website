@@ -13,7 +13,7 @@ function Brand({ locale = 'en' }) {
   return <a className="brand" href={localizePath('/', locale)} aria-label={tr(locale, 'AURA home', 'AURA होमपेज')}><span className="brand-name">AURA Sports</span></a>;
 }
 
-function Header({ locale = 'en', currentPath = '/', currentSearch = '', currentHash = '' }) {
+export function Header({ locale = 'en', currentPath = '/', currentSearch = '', currentHash = '' }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [['About','हमारे बारे में','about'],['Web App','वेब ऐप','web-app'],['Play Zone','प्ले ज़ोन','play-zone'],['Android','एंड्रॉयड','android']];
   return <header className="site-header cinematic-header"><div className="header-inner">
@@ -251,7 +251,7 @@ function WebAppShowcase({ locale }) {
   </div>;
 }
 
-function HomePage({ locale }) {
+export function HomePage({ locale }) {
  return <main className="landing-page">
   <section className="hero-stadium" aria-labelledby="hero-title">
    <div className="stadium-photo" aria-hidden="true">
@@ -400,7 +400,7 @@ function ArticleDetailPage({ slug, locale }) {
   );
 }
 
-function Footer({ locale = 'en', showFooterAd = false }) {
+export function Footer({ locale = 'en', showFooterAd = false }) {
   const [openGroup, setOpenGroup] = useState(null);
   const groups = [
     {
@@ -464,7 +464,7 @@ function Footer({ locale = 'en', showFooterAd = false }) {
   </footer>;
 }
 
-function PageNavigation({ locale = 'en' }) {
+export function PageNavigation({ locale = 'en' }) {
   const handleBack = () => {
     let cameFromAuraPage = false;
     try {
