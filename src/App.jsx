@@ -272,6 +272,14 @@ function HomePage({ locale }) {
    <div className="webapp-heading"><div><span className="eyebrow">{tr(locale,'A NEW CRICKET EXPERIENCE','क्रिकेट का एक नया अनुभव')}</span><h2>{tr(locale,'AURA WEB APP','AURA वेब ऐप')}</h2></div><p>{tr(locale,'A closer look at the tools and insights inside AURA.','AURA के अंदर मौजूद टूल्स और इनसाइट्स की एक झलक।')}</p></div>
    <WebAppShowcase locale={locale}/>
    <div className="info-note notification-reminder"><strong>{tr(locale, 'To receive AURA’s advance predictions and live match updates, please keep all essential notifications enabled.', 'AURA की एडवांस प्रेडिक्शन्स और लाइव मैच अपडेट्स पाने के लिए, कृपया सभी ज़रूरी notifications हमेशा ON रखें।')}</strong></div>
+   <section className="info-note prediction-guides" aria-labelledby="prediction-guides-title">
+    <h3 id="prediction-guides-title">{tr(locale, 'Explore AURA Predictions', 'AURA की प्रेडिक्शन्स को जानें')}</h3>
+    <p>{tr(locale, 'Explore our approach to cricket before the match and as the game unfolds.', 'मैच शुरू होने से पहले और मैच के दौरान क्रिकेट को समझने के हमारे नज़रिए को जानें।')}</p>
+    <div className="prediction-guides-links">
+     <a className="text-link" href={localizePath('/live-cricket-match-prediction', locale)}>{tr(locale, 'Live Cricket Match Prediction', 'लाइव क्रिकेट मैच प्रेडिक्शन')} ↗</a>
+     <a className="text-link" href={localizePath('/advance-cricket-match-prediction', locale)}>{tr(locale, 'Advance Cricket Match Prediction', 'एडवांस क्रिकेट मैच प्रेडिक्शन')} ↗</a>
+    </div>
+   </section>
   </div></section>
   <AdBanner ad={homepageAd} placement="homepage" />
   <section className="play-zone-section landing-section" id="play-zone">
