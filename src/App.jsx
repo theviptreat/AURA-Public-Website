@@ -19,8 +19,10 @@ function Header({ locale = 'en', currentPath = '/', currentSearch = '', currentH
   return <header className="site-header cinematic-header"><div className="header-inner">
     <Brand locale={locale} />
     <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'} id="primary-navigation" aria-label={tr(locale,'Main navigation','मुख्य नेविगेशन')}>
-      {links.map(([en,hi,id]) => <a key={id} href={`${localizePath('/',locale)}#${id}`} onClick={() => setMenuOpen(false)}>{tr(locale,en,hi)}</a>)}
-      <a className="nav-download" href={`${localizePath('/',locale)}#web-app`} onClick={() => setMenuOpen(false)}>{tr(locale,'Explore AURA','AURA देखें')} <span aria-hidden="true">↗</span></a>
+      {links.slice(0,2).map(([en,hi,id]) => <a key={id} href={`${localizePath('/',locale)}#${id}`} onClick={() => setMenuOpen(false)}>{tr(locale,en,hi)}</a>)}
+      <a className="prediction-nav-link" href={localizePath('/live-cricket-match-prediction',locale)} onClick={() => setMenuOpen(false)}>{tr(locale,'Live Prediction','लाइव प्रेडिक्शन')}</a>
+      <a className="prediction-nav-link" href={localizePath('/advance-cricket-match-prediction',locale)} onClick={() => setMenuOpen(false)}>{tr(locale,'Advance Prediction','एडवांस प्रेडिक्शन')}</a>
+      {links.slice(2).map(([en,hi,id]) => <a key={id} href={`${localizePath('/',locale)}#${id}`} onClick={() => setMenuOpen(false)}>{tr(locale,en,hi)}</a>)}
       <div className="language-switch" aria-label={tr(locale,'Language selection','भाषा चुनें')}><a href={getLocaleSwitchPath(currentPath,'en',currentSearch,currentHash)} aria-current={locale==='en'?'page':undefined}>EN</a><span aria-hidden="true">|</span><a href={getLocaleSwitchPath(currentPath,'hi',currentSearch,currentHash)} aria-current={locale==='hi'?'page':undefined}>हिंदी</a></div>
     </nav>
     <button className="menu-toggle" type="button" aria-label={menuOpen?tr(locale,'Close navigation menu','नेविगेशन मेनू बंद करें'):tr(locale,'Open navigation menu','नेविगेशन मेनू खोलें')} aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}><span/><span/></button>
@@ -271,15 +273,7 @@ function HomePage({ locale }) {
   <section className="webapp-section landing-section" id="web-app"><div className="container">
    <div className="webapp-heading"><div><span className="eyebrow">{tr(locale,'A NEW CRICKET EXPERIENCE','क्रिकेट का एक नया अनुभव')}</span><h2>{tr(locale,'AURA WEB APP','AURA वेब ऐप')}</h2></div><p>{tr(locale,'A closer look at the tools and insights inside AURA.','AURA के अंदर मौजूद टूल्स और इनसाइट्स की एक झलक।')}</p></div>
    <WebAppShowcase locale={locale}/>
-   <div className="info-note notification-reminder"><strong>{tr(locale, 'To receive AURA’s advance predictions and live match updates, please keep all essential notifications enabled.', 'AURA की एडवांस प्रेडिक्शन्स और लाइव मैच अपडेट्स पाने के लिए, कृपया सभी ज़रूरी notifications हमेशा ON रखें।')}</strong></div>
-   <section className="info-note prediction-guides" aria-labelledby="prediction-guides-title">
-    <h3 id="prediction-guides-title">{tr(locale, 'Explore AURA Predictions', 'AURA की प्रेडिक्शन्स को जानें')}</h3>
-    <p>{tr(locale, 'Explore our approach to cricket before the match and as the game unfolds.', 'मैच शुरू होने से पहले और मैच के दौरान क्रिकेट को समझने के हमारे नज़रिए को जानें।')}</p>
-    <div className="prediction-guides-links">
-     <a className="text-link" href={localizePath('/live-cricket-match-prediction', locale)}>{tr(locale, 'Live Cricket Match Prediction', 'लाइव क्रिकेट मैच प्रेडिक्शन')} ↗</a>
-     <a className="text-link" href={localizePath('/advance-cricket-match-prediction', locale)}>{tr(locale, 'Advance Cricket Match Prediction', 'एडवांस क्रिकेट मैच प्रेडिक्शन')} ↗</a>
-    </div>
-   </section>
+   <div className="notification-reminder"><svg className="notification-reminder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" /></svg><strong>{tr(locale, 'To receive AURA’s advance predictions and live match updates, please keep all essential notifications enabled.', 'AURA की एडवांस प्रेडिक्शन्स और लाइव मैच अपडेट्स पाने के लिए, कृपया सभी ज़रूरी notifications हमेशा ON रखें।')}</strong></div>
   </div></section>
   <AdBanner ad={homepageAd} placement="homepage" />
   <section className="play-zone-section landing-section" id="play-zone">
