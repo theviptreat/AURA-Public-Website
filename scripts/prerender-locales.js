@@ -135,7 +135,7 @@ function buildAdvancePredictionMarkup(locale) {
   const intro = advancePredictionPage.intro;
   const sections = advancePredictionPage.sections.map((section) => [
     '<section class="legal-section"><h2>', escapeHtml(section.heading[index]), '</h2>',
-    section.paragraphs[index].map((paragraph) => '<p>' + escapeHtml(paragraph) + '</p>').join(''),
+    section.paragraphs.map((paragraph) => '<p>' + escapeHtml(paragraph[index]) + '</p>').join(''),
     '</section>',
   ].join('')).join('');
   return [
@@ -143,7 +143,7 @@ function buildAdvancePredictionMarkup(locale) {
     escapeHtml(advancePredictionPage.hero.eyebrow[index]), '</span><h1>', escapeHtml(advancePredictionPage.hero.title[index]),
     '</h1><p>', escapeHtml(advancePredictionPage.hero.description[index]), '</p></div></section>',
     '<section class="container legal-content live-prediction-content"><div class="info-copy"><h2>',
-    escapeHtml(intro.heading[index]), '</h2>', intro.paragraphs[index].map((p) => '<p>' + escapeHtml(p) + '</p>').join(''),
+    escapeHtml(intro.heading[index]), '</h2>', intro.paragraphs.map((paragraph) => '<p>' + escapeHtml(paragraph[index]) + '</p>').join(''),
     '</div>', sections, '<section class="info-note notification-reminder"><strong>',
     escapeHtml(advancePredictionPage.notificationReminder[index]), '</strong></section><section class="info-note"><strong>',
     escapeHtml(advancePredictionPage.closing.heading[index]), '</strong><p>',
