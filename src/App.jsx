@@ -405,6 +405,7 @@ function Footer({ locale = 'en', showFooterAd = false }) {
       title: tr(locale, 'Discover AURA', 'AURA को जानें'),
       links: [
         { label: tr(locale, 'About AURA', 'AURA के बारे में'), href: localizePath('/about', locale) },
+        { label: tr(locale, 'Live Cricket Match Prediction', 'लाइव क्रिकेट मैच प्रेडिक्शन'), href: localizePath('/live-cricket-match-prediction', locale) },
         { label: tr(locale, 'Web App', 'वेब ऐप'), href: `${localizePath('/', locale)}#web-app` },
         { label: tr(locale, 'Play Zone', 'प्ले ज़ोन'), href: `${localizePath('/', locale)}#play-zone` },
         { label: tr(locale, 'Android', 'एंड्रॉयड'), href: `${localizePath('/', locale)}#android` },
@@ -502,7 +503,8 @@ export default function App() {
     '/privacy-policy': [['Privacy Policy | AURA Sports', 'Read the AURA Sports website privacy policy.'], ['गोपनीयता नीति | AURA Sports', 'AURA Sports वेबसाइट की गोपनीयता नीति पढ़ें।']],
     '/terms': [['Terms & Conditions | AURA Sports', 'Read the terms and conditions for using AURA Sports.'], ['नियम और शर्तें | AURA Sports', 'AURA Sports के उपयोग से जुड़े नियम और शर्तें पढ़ें।']],
     '/disclaimer': [['Disclaimer | AURA Sports', 'Important information about AURA Sports editorial content and predictions.'], ['अस्वीकरण | AURA Sports', 'AURA Sports की सामग्री और पूर्वानुमानों से जुड़ी महत्वपूर्ण जानकारी।']],
-    '/download': [['Get the AURA Sports App', 'Find official information about downloading the AURA Sports app.'], ['AURA Sports ऐप डाउनलोड करें', 'AURA Sports ऐप डाउनलोड करने की आधिकारिक जानकारी।']]
+    '/download': [['Get the AURA Sports App', 'Find official information about downloading the AURA Sports app.'], ['AURA Sports ऐप डाउनलोड करें', 'AURA Sports ऐप डाउनलोड करने की आधिकारिक जानकारी।']],
+    '/live-cricket-match-prediction': [['Live Cricket Match Prediction & Analysis | AURA Sports', 'Explore live cricket match predictions with human-researched analysis, match situations, patterns and in-play insights from AURA Sports.'], ['Live Cricket Match Prediction & Analysis | AURA Sports', 'AURA Sports के साथ लाइव क्रिकेट मैच प्रेडिक्शन, मैच की स्थिति, खेल के पैटर्न और मैच के दौरान किए गए मानवीय शोध पर आधारित विश्लेषण को समझें।']],
   };
   const pageMeta = (metadata[path] || [['Page Not Found | AURA Sports', 'The requested page could not be found on AURA Sports.'], ['पेज नहीं मिला | AURA Sports', 'आपका खोजा गया पेज AURA Sports पर उपलब्ध नहीं है।']])[locale === 'hi' ? 1 : 0];
   const pageMetadata = { title: pageMeta[0], description: pageMeta[1], image: '' };
