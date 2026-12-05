@@ -250,6 +250,13 @@ button { font: inherit; }
 .info-highlight h2 { margin: 13px 0; font: 700 28px/1.2 var(--heading); }
 .info-highlight p { margin: 0; color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.8; }
 .info-note { padding: 26px; border-left: 3px solid var(--gold); background: #f1f1e9; }
+.prediction-guides { margin-top: 18px; }
+.prediction-guides h3 { margin: 0 0 8px; color: var(--green); font: 700 18px/1.3 var(--heading); }
+.prediction-guides p { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.prediction-guides-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.prediction-breadcrumbs { margin: 28px auto 0; }
+.prediction-breadcrumbs [aria-current="page"] { color: var(--green); font-weight: 700; }
+
 .info-note strong { color: var(--green); font: 700 17px var(--heading); }
 .info-note p { margin-bottom: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .info-empty { width: 100%; min-height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); background: #fffefa; text-align: center; }

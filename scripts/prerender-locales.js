@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { localizeStory } from '../src/i18n/localized-content.js';
 import livePredictionPage, { advancePredictionPage } from '../src/content/live-prediction-page.js';
+import { getPredictionStructuredData } from '../src/i18n/seo.js';
 
 const routes = {
   '/': {
@@ -183,11 +184,29 @@ export function buildLocalizedDocument(template, route, locale) {
     .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
     .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
     .replace('</head>', `  ${headMetadata}\n  </head>`);
-  if (route === '/live-cricket-match-prediction') {
-    return html.replace('<div id="root"></div>', '<div id="root">' + buildLivePredictionMarkup(locale) + '</div>');
-  }
-  if (route === '/advance-cricket-match-prediction') {
-    return html.replace('<div id="root"></div>', '<div id="root">' + buildAdvancePredictionMarkup(locale) + '</div>');
+  if (route === '/live-cricket-match-prediction' || route === '/advance-cricket-match-prediction') {
+    const structuredData = getPredictionStructuredData({
+      origin,
+      pathname: localizedPath,
+      locale,
+      title,
+      description,
+    });
+    const jsonLd = JSON.stringify(structuredData).replaceAll('<', '\\u003c');
+    const pageTitle = title;
+    const breadcrumb = [
+      '<nav class="breadcrumbs prediction-breadcrumbs container" aria-label="',
+      locale === 'hi' ? 'पेज का रास्ता' : 'Breadcrumb',
+      '"><a href="/', locale, '">', locale === 'hi' ? 'होम' : 'Home',
+      '</a><span>/</span><span aria-current="page">', escapeHtml(pageTitle), '</span></nav>',
+    ].join('');
+    const pageMarkup = route === '/live-cricket-match-prediction'
+      ? buildLivePredictionMarkup(locale)
+      : buildAdvancePredictionMarkup(locale);
+    return html.replace(
+      '<div id="root"></div>',
+      '<div id="root"><script type="application/ld+json">' + jsonLd + '</script>' + breadcrumb + pageMarkup + '</div>',
+    );
   }
   return route === '/' ? html : html.replace(/<link id="hero-image-preload"[^>]*>\s*/, '');
 }

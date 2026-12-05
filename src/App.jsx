@@ -3,7 +3,7 @@ import { AdditionalPage } from './InfoPages';
 import { getLocaleSwitchPath, localizePath, resolveLocalizedPath } from './i18n/locale';
 import { localizeStory } from './i18n/localized-content';
 import { getNewsCategories } from './content/news-categories.js';
-import { getLocalizedSeoUrls, getOpenGraphLocale } from './i18n/seo';
+import { getLocalizedSeoUrls, getOpenGraphLocale, getPredictionStructuredData } from './i18n/seo';
 import { homepageAd, footerAd } from './content/site-config.js';
 
 const tr = (locale, en, hi) => locale === 'hi' ? hi : en;
@@ -272,6 +272,14 @@ function HomePage({ locale }) {
    <div className="webapp-heading"><div><span className="eyebrow">{tr(locale,'A NEW CRICKET EXPERIENCE','क्रिकेट का एक नया अनुभव')}</span><h2>{tr(locale,'AURA WEB APP','AURA वेब ऐप')}</h2></div><p>{tr(locale,'A closer look at the tools and insights inside AURA.','AURA के अंदर मौजूद टूल्स और इनसाइट्स की एक झलक।')}</p></div>
    <WebAppShowcase locale={locale}/>
    <div className="info-note notification-reminder"><strong>{tr(locale, 'To receive AURA’s advance predictions and live match updates, please keep all essential notifications enabled.', 'AURA की एडवांस प्रेडिक्शन्स और लाइव मैच अपडेट्स पाने के लिए, कृपया सभी ज़रूरी notifications हमेशा ON रखें।')}</strong></div>
+   <section className="info-note prediction-guides" aria-labelledby="prediction-guides-title">
+    <h3 id="prediction-guides-title">{tr(locale, 'Explore AURA Predictions', 'AURA की प्रेडिक्शन्स को जानें')}</h3>
+    <p>{tr(locale, 'Explore our approach to cricket before the match and as the game unfolds.', 'मैच शुरू होने से पहले और मैच के दौरान क्रिकेट को समझने के हमारे नज़रिए को जानें।')}</p>
+    <div className="prediction-guides-links">
+     <a className="text-link" href={localizePath('/live-cricket-match-prediction', locale)}>{tr(locale, 'Live Cricket Match Prediction', 'लाइव क्रिकेट मैच प्रेडिक्शन')} ↗</a>
+     <a className="text-link" href={localizePath('/advance-cricket-match-prediction', locale)}>{tr(locale, 'Advance Cricket Match Prediction', 'एडवांस क्रिकेट मैच प्रेडिक्शन')} ↗</a>
+    </div>
+   </section>
   </div></section>
   <AdBanner ad={homepageAd} placement="homepage" />
   <section className="play-zone-section landing-section" id="play-zone">
@@ -506,7 +514,7 @@ export default function App() {
     '/terms': [['Terms & Conditions | AURA Sports', 'Read the terms and conditions for using AURA Sports.'], ['नियम और शर्तें | AURA Sports', 'AURA Sports के उपयोग से जुड़े नियम और शर्तें पढ़ें।']],
     '/disclaimer': [['Disclaimer | AURA Sports', 'Important information about AURA Sports editorial content and predictions.'], ['अस्वीकरण | AURA Sports', 'AURA Sports की सामग्री और पूर्वानुमानों से जुड़ी महत्वपूर्ण जानकारी।']],
     '/download': [['Get the AURA Sports App', 'Find official information about downloading the AURA Sports app.'], ['AURA Sports ऐप डाउनलोड करें', 'AURA Sports ऐप डाउनलोड करने की आधिकारिक जानकारी।']],
-    '/live-cricket-match-prediction': [['Live Cricket Match Prediction & Analysis | AURA Sports', 'Explore live cricket match predictions with human-researched analysis, match situations, patterns and in-play insights from AURA Sports.'], ['Live Cricket Match Prediction & Analysis | AURA Sports', 'AURA Sports के साथ लाइव क्रिकेट मैच प्रेडिक्शन, मैच की स्थिति, खेल के पैटर्न और मैच के दौरान किए गए मानवीय शोध पर आधारित विश्लेषण को समझें।']],
+    '/live-cricket-match-prediction': [['Live Cricket Match Prediction & Analysis | AURA Sports', 'Explore live cricket match predictions with human-researched analysis, match situations, patterns and in-play insights from AURA Sports.'], ['लाइव क्रिकेट मैच प्रेडिक्शन और विश्लेषण | AURA Sports', 'AURA Sports के साथ लाइव क्रिकेट मैच प्रेडिक्शन, मैच की स्थिति, खेल के पैटर्न और मैच के दौरान किए गए मानवीय शोध पर आधारित विश्लेषण को समझें।']],
     '/advance-cricket-match-prediction': [['Advance Cricket Match Prediction & Analysis | AURA Sports', 'Explore advance cricket match predictions with human-researched team analysis, player form, match conditions and pre-match insights from AURA Sports.'], ['एडवांस क्रिकेट मैच प्रेडिक्शन और विश्लेषण | AURA Sports', 'AURA Sports के साथ टीम के प्रदर्शन, खिलाड़ियों की फॉर्म, मैच की परिस्थितियों और मैच से पहले के मानवीय शोध पर आधारित एडवांस क्रिकेट मैच प्रेडिक्शन समझें।']],
   };
   const pageMeta = (metadata[path] || [['Page Not Found | AURA Sports', 'The requested page could not be found on AURA Sports.'], ['पेज नहीं मिला | AURA Sports', 'आपका खोजा गया पेज AURA Sports पर उपलब्ध नहीं है।']])[locale === 'hi' ? 1 : 0];
@@ -562,5 +570,25 @@ export default function App() {
   if (path === '/') page = <HomePage locale={locale} />;
   else page = <AdditionalPage path={path} locale={locale} />;
 
-  return <><Header locale={locale} currentPath={path} currentSearch={window.location.search} currentHash={window.location.hash} />{page}{path !== '/' && <PageNavigation locale={locale} />}<Footer locale={locale} showFooterAd={path === '/'} /></>;
+  const isPredictionPage = path === '/live-cricket-match-prediction' || path === '/advance-cricket-match-prediction';
+  const structuredData = isPredictionPage
+    ? getPredictionStructuredData({
+        origin: window.location.origin,
+        pathname: window.location.pathname,
+        locale,
+        title: pageMetadata.title,
+        description: pageMetadata.description,
+      })
+    : null;
+
+  return <>
+    <Header locale={locale} currentPath={path} currentSearch={window.location.search} currentHash={window.location.hash} />
+    {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />}
+    {isPredictionPage && <nav className="breadcrumbs prediction-breadcrumbs container" aria-label={tr(locale, 'Breadcrumb', 'पेज का रास्ता')}>
+      <a href={localizePath('/', locale)}>{tr(locale, 'Home', 'होम')}</a><span>/</span><span aria-current="page">{pageMetadata.title}</span>
+    </nav>}
+    {page}
+    {path !== '/' && <PageNavigation locale={locale} />}
+    <Footer locale={locale} showFooterAd={path === '/'} />
+  </>;
 }
