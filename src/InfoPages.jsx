@@ -1,6 +1,6 @@
 import React from 'react';
 import { localizePath } from './i18n/locale';
-import livePredictionPage from './content/live-prediction-page.js';
+import livePredictionPage, { advancePredictionPage } from './content/live-prediction-page.js';
 
 const tr = (locale, en, hi) => locale === 'hi' ? hi : en;
 
@@ -256,10 +256,36 @@ function LiveCricketMatchPredictionPage({ locale }) {
         <h2>{section.heading[index]}</h2>
         {section.paragraphs[index].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
       </section>)}
+      <section className="info-note notification-reminder"><strong>{livePredictionPage.notificationReminder[index]}</strong></section>
       <section className="info-note">
         <strong>{livePredictionPage.closing.heading[index]}</strong>
         <p>{livePredictionPage.closing.paragraphs[index]}</p>
         <a className="text-link" href={localizePath('/', locale) + '#web-app'}>{livePredictionPage.closing.cta[index]} ↗</a>
+      </section>
+    </section>
+  </main>;
+}
+
+
+function AdvanceCricketMatchPredictionPage({ locale }) {
+  const index = locale === 'hi' ? 1 : 0;
+  const intro = advancePredictionPage.intro;
+  return <main className="page-main">
+    <PageHero eyebrow={advancePredictionPage.hero.eyebrow[index]} title={advancePredictionPage.hero.title[index]} description={advancePredictionPage.hero.description[index]} />
+    <section className="container legal-content live-prediction-content">
+      <div className="info-copy">
+        <h2>{intro.heading[index]}</h2>
+        {intro.paragraphs[index].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
+      {advancePredictionPage.sections.map((section) => <section className="legal-section" key={section.heading[index]}>
+        <h2>{section.heading[index]}</h2>
+        {section.paragraphs[index].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </section>)}
+      <section className="info-note notification-reminder"><strong>{advancePredictionPage.notificationReminder[index]}</strong></section>
+      <section className="info-note">
+        <strong>{advancePredictionPage.closing.heading[index]}</strong>
+        <p>{advancePredictionPage.closing.paragraphs[index]}</p>
+        <a className="text-link" href={localizePath('/', locale) + '#web-app'}>{advancePredictionPage.closing.cta[index]} ↗</a>
       </section>
     </section>
   </main>;
@@ -278,5 +304,6 @@ export function AdditionalPage({ path, locale = 'en' }) {
   if (legalPages[path]) return <LegalPage path={path} locale={locale} />;
   if (path === '/download') return <DownloadPage locale={locale} />;
   if (path === '/live-cricket-match-prediction') return <LiveCricketMatchPredictionPage locale={locale} />;
+  if (path === '/advance-cricket-match-prediction') return <AdvanceCricketMatchPredictionPage locale={locale} />;
   return <main className="page-main"><section className="container article-missing"><span className="eyebrow">AURA Sports</span><h1>{tr(locale, 'Page not found', 'पेज नहीं मिला')}</h1><p>{tr(locale, "The page you're looking for isn't available.", 'आपका खोजा गया पेज उपलब्ध नहीं है।')}</p><a className="button button-gold" href={localizePath('/', locale)}>{tr(locale, 'Back to Home', 'होम पर वापस जाएँ')}</a></section></main>;
 }
