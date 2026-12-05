@@ -1,5 +1,6 @@
 import React from 'react';
 import { localizePath } from './i18n/locale';
+import livePredictionPage from './content/live-prediction-page.js';
 
 const tr = (locale, en, hi) => locale === 'hi' ? hi : en;
 
@@ -240,6 +241,30 @@ function LegalPage({ path, locale }) {
   })}</section></main>;
 }
 
+
+function LiveCricketMatchPredictionPage({ locale }) {
+  const index = locale === 'hi' ? 1 : 0;
+  const intro = livePredictionPage.intro;
+  return <main className="page-main">
+    <PageHero eyebrow={livePredictionPage.hero.eyebrow[index]} title={livePredictionPage.hero.title[index]} description={livePredictionPage.hero.description[index]} />
+    <section className="container legal-content live-prediction-content">
+      <div className="info-copy">
+        <h2>{intro.heading[index]}</h2>
+        {intro.paragraphs[index].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
+      {livePredictionPage.sections.map((section) => <section className="legal-section" key={section.heading[index]}>
+        <h2>{section.heading[index]}</h2>
+        {section.paragraphs[index].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </section>)}
+      <section className="info-note">
+        <strong>{livePredictionPage.closing.heading[index]}</strong>
+        <p>{livePredictionPage.closing.paragraphs[index]}</p>
+        <a className="text-link" href={localizePath('/', locale) + '#web-app'}>{livePredictionPage.closing.cta[index]} ↗</a>
+      </section>
+    </section>
+  </main>;
+}
+
 function DownloadPage({ locale }) {
   return <main className="page-main">
     <PageHero eyebrow={tr(locale, 'Take AURA Sports with you', 'AURA Sports को अपने साथ रखें')} title={tr(locale, 'Get the AURA Sports App', 'AURA Sports ऐप प्राप्त करें')} description={tr(locale, "AURA Sports's app is where match coverage and team-researched predictions come together.", 'AURA Sports ऐप पर मैच कवरेज और टीम द्वारा शोध के आधार पर तैयार किए गए पूर्वानुमान एक साथ मिलेंगे।')} />
@@ -252,5 +277,6 @@ export function AdditionalPage({ path, locale = 'en' }) {
   if (path === '/contact') return <ContactPage locale={locale} />;
   if (legalPages[path]) return <LegalPage path={path} locale={locale} />;
   if (path === '/download') return <DownloadPage locale={locale} />;
+  if (path === '/live-cricket-match-prediction') return <LiveCricketMatchPredictionPage locale={locale} />;
   return <main className="page-main"><section className="container article-missing"><span className="eyebrow">AURA Sports</span><h1>{tr(locale, 'Page not found', 'पेज नहीं मिला')}</h1><p>{tr(locale, "The page you're looking for isn't available.", 'आपका खोजा गया पेज उपलब्ध नहीं है।')}</p><a className="button button-gold" href={localizePath('/', locale)}>{tr(locale, 'Back to Home', 'होम पर वापस जाएँ')}</a></section></main>;
 }
