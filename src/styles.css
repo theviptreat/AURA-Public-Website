@@ -1437,3 +1437,61 @@ html{scroll-padding-top:86px}body{background:var(--aura-black);color:var(--aura-
     transition: none;
   }
 }
+
+
+/* Homepage prediction navigation and compact notification reminder. */
+.cinematic-header .main-nav {
+  gap: clamp(8px, 1.15vw, 16px);
+  font-size: clamp(9px, .72vw, 10px);
+  white-space: nowrap;
+}
+.cinematic-header .main-nav .prediction-nav-link {
+  color: rgba(245,248,243,.76);
+}
+.cinematic-header .main-nav .prediction-nav-link:hover,
+.cinematic-header .main-nav a:focus-visible {
+  color: var(--aura-green);
+}
+.notification-reminder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 860px;
+  margin: 30px auto 0;
+  padding: 15px 20px;
+  border: 1px solid rgba(166,255,53,.18);
+  border-left: 2px solid var(--aura-green);
+  border-radius: 8px;
+  background: rgba(166,255,53,.045);
+  text-align: left;
+}
+.notification-reminder-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--aura-green);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.notification-reminder strong {
+  color: rgba(243,248,239,.82);
+  font: 500 12px/1.65 var(--body);
+}
+@media (max-width: 800px) {
+  .cinematic-header .main-nav {
+    gap: 0;
+    font-size: 11px;
+    white-space: normal;
+  }
+  .cinematic-header .main-nav .prediction-nav-link {
+    color: rgba(245,248,243,.86);
+  }
+  .notification-reminder {
+    margin-top: 24px;
+    padding: 13px 15px;
+  }
+  .notification-reminder strong { font-size: 11px; }
+}
