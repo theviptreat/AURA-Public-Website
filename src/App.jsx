@@ -271,6 +271,7 @@ function HomePage({ locale }) {
   <section className="webapp-section landing-section" id="web-app"><div className="container">
    <div className="webapp-heading"><div><span className="eyebrow">{tr(locale,'A NEW CRICKET EXPERIENCE','क्रिकेट का एक नया अनुभव')}</span><h2>{tr(locale,'AURA WEB APP','AURA वेब ऐप')}</h2></div><p>{tr(locale,'A closer look at the tools and insights inside AURA.','AURA के अंदर मौजूद टूल्स और इनसाइट्स की एक झलक।')}</p></div>
    <WebAppShowcase locale={locale}/>
+   <div className="info-note notification-reminder"><strong>{tr(locale, 'To receive AURA’s advance predictions and live match updates, please keep all essential notifications enabled.', 'AURA की एडवांस प्रेडिक्शन्स और लाइव मैच अपडेट्स पाने के लिए, कृपया सभी ज़रूरी notifications हमेशा ON रखें।')}</strong></div>
   </div></section>
   <AdBanner ad={homepageAd} placement="homepage" />
   <section className="play-zone-section landing-section" id="play-zone">
@@ -406,6 +407,7 @@ function Footer({ locale = 'en', showFooterAd = false }) {
       links: [
         { label: tr(locale, 'About AURA', 'AURA के बारे में'), href: localizePath('/about', locale) },
         { label: tr(locale, 'Live Cricket Match Prediction', 'लाइव क्रिकेट मैच प्रेडिक्शन'), href: localizePath('/live-cricket-match-prediction', locale) },
+        { label: tr(locale, 'Advance Cricket Match Prediction', 'एडवांस क्रिकेट मैच प्रेडिक्शन'), href: localizePath('/advance-cricket-match-prediction', locale) },
         { label: tr(locale, 'Web App', 'वेब ऐप'), href: `${localizePath('/', locale)}#web-app` },
         { label: tr(locale, 'Play Zone', 'प्ले ज़ोन'), href: `${localizePath('/', locale)}#play-zone` },
         { label: tr(locale, 'Android', 'एंड्रॉयड'), href: `${localizePath('/', locale)}#android` },
@@ -505,6 +507,7 @@ export default function App() {
     '/disclaimer': [['Disclaimer | AURA Sports', 'Important information about AURA Sports editorial content and predictions.'], ['अस्वीकरण | AURA Sports', 'AURA Sports की सामग्री और पूर्वानुमानों से जुड़ी महत्वपूर्ण जानकारी।']],
     '/download': [['Get the AURA Sports App', 'Find official information about downloading the AURA Sports app.'], ['AURA Sports ऐप डाउनलोड करें', 'AURA Sports ऐप डाउनलोड करने की आधिकारिक जानकारी।']],
     '/live-cricket-match-prediction': [['Live Cricket Match Prediction & Analysis | AURA Sports', 'Explore live cricket match predictions with human-researched analysis, match situations, patterns and in-play insights from AURA Sports.'], ['Live Cricket Match Prediction & Analysis | AURA Sports', 'AURA Sports के साथ लाइव क्रिकेट मैच प्रेडिक्शन, मैच की स्थिति, खेल के पैटर्न और मैच के दौरान किए गए मानवीय शोध पर आधारित विश्लेषण को समझें।']],
+    '/advance-cricket-match-prediction': [['Advance Cricket Match Prediction & Analysis | AURA Sports', 'Explore advance cricket match predictions with human-researched team analysis, player form, match conditions and pre-match insights from AURA Sports.'], ['एडवांस क्रिकेट मैच प्रेडिक्शन और विश्लेषण | AURA Sports', 'AURA Sports के साथ टीम के प्रदर्शन, खिलाड़ियों की फॉर्म, मैच की परिस्थितियों और मैच से पहले के मानवीय शोध पर आधारित एडवांस क्रिकेट मैच प्रेडिक्शन समझें।']],
   };
   const pageMeta = (metadata[path] || [['Page Not Found | AURA Sports', 'The requested page could not be found on AURA Sports.'], ['पेज नहीं मिला | AURA Sports', 'आपका खोजा गया पेज AURA Sports पर उपलब्ध नहीं है।']])[locale === 'hi' ? 1 : 0];
   const pageMetadata = { title: pageMeta[0], description: pageMeta[1], image: '' };

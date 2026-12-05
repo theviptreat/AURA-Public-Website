@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { localizeStory } from '../src/i18n/localized-content.js';
-import livePredictionPage from '../src/content/live-prediction-page.js';
+import livePredictionPage, { advancePredictionPage } from '../src/content/live-prediction-page.js';
 
 const routes = {
   '/': {
@@ -35,6 +35,10 @@ const routes = {
   '/live-cricket-match-prediction': {
     en: [livePredictionPage.meta.en.title, livePredictionPage.meta.en.description],
     hi: [livePredictionPage.meta.hi.title, livePredictionPage.meta.hi.description],
+  },
+  '/advance-cricket-match-prediction': {
+    en: [advancePredictionPage.meta.en.title, advancePredictionPage.meta.en.description],
+    hi: [advancePredictionPage.meta.hi.title, advancePredictionPage.meta.hi.description],
   },
 };
 
@@ -119,9 +123,32 @@ function buildLivePredictionMarkup(locale) {
     '</h1><p>', escapeHtml(livePredictionPage.hero.description[index]), '</p></div></section>',
     '<section class="container legal-content live-prediction-content"><div class="info-copy"><h2>',
     escapeHtml(intro.heading[index]), '</h2>', intro.paragraphs[index].map((p) => '<p>' + escapeHtml(p) + '</p>').join(''),
-    '</div>', sections, '<section class="info-note"><strong>', escapeHtml(livePredictionPage.closing.heading[index]),
+    '</div>', sections, '<section class="info-note notification-reminder"><strong>', escapeHtml(livePredictionPage.notificationReminder[index]), '</strong></section><section class="info-note"><strong>', escapeHtml(livePredictionPage.closing.heading[index]),
     '</strong><p>', escapeHtml(livePredictionPage.closing.paragraphs[index]), '</p><a class="text-link" href="/',
     locale, '#web-app">', escapeHtml(livePredictionPage.closing.cta[index]), ' ↗</a></section></section></main>',
+  ].join('');
+}
+
+
+function buildAdvancePredictionMarkup(locale) {
+  const index = locale === 'hi' ? 1 : 0;
+  const intro = advancePredictionPage.intro;
+  const sections = advancePredictionPage.sections.map((section) => [
+    '<section class="legal-section"><h2>', escapeHtml(section.heading[index]), '</h2>',
+    section.paragraphs[index].map((paragraph) => '<p>' + escapeHtml(paragraph) + '</p>').join(''),
+    '</section>',
+  ].join('')).join('');
+  return [
+    '<main class="page-main"><section class="page-hero"><div class="container"><span class="eyebrow eyebrow-light">',
+    escapeHtml(advancePredictionPage.hero.eyebrow[index]), '</span><h1>', escapeHtml(advancePredictionPage.hero.title[index]),
+    '</h1><p>', escapeHtml(advancePredictionPage.hero.description[index]), '</p></div></section>',
+    '<section class="container legal-content live-prediction-content"><div class="info-copy"><h2>',
+    escapeHtml(intro.heading[index]), '</h2>', intro.paragraphs[index].map((p) => '<p>' + escapeHtml(p) + '</p>').join(''),
+    '</div>', sections, '<section class="info-note notification-reminder"><strong>',
+    escapeHtml(advancePredictionPage.notificationReminder[index]), '</strong></section><section class="info-note"><strong>',
+    escapeHtml(advancePredictionPage.closing.heading[index]), '</strong><p>',
+    escapeHtml(advancePredictionPage.closing.paragraphs[index]), '</p><a class="text-link" href="/',
+    locale, '#web-app">', escapeHtml(advancePredictionPage.closing.cta[index]), ' ↗</a></section></section></main>',
   ].join('');
 }
 
@@ -158,6 +185,9 @@ export function buildLocalizedDocument(template, route, locale) {
     .replace('</head>', `  ${headMetadata}\n  </head>`);
   if (route === '/live-cricket-match-prediction') {
     return html.replace('<div id="root"></div>', '<div id="root">' + buildLivePredictionMarkup(locale) + '</div>');
+  }
+  if (route === '/advance-cricket-match-prediction') {
+    return html.replace('<div id="root"></div>', '<div id="root">' + buildAdvancePredictionMarkup(locale) + '</div>');
   }
   return route === '/' ? html : html.replace(/<link id="hero-image-preload"[^>]*>\s*/, '');
 }
