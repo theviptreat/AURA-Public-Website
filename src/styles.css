@@ -1478,7 +1478,7 @@ html{scroll-padding-top:86px}body{background:var(--aura-black);color:var(--aura-
 }
 .notification-reminder strong {
   color: rgba(243,248,239,.82);
-  font: 500 12px/1.65 var(--body);
+  font: 500 12px/1.65 Arial, sans-serif;
 }
 @media (max-width: 800px) {
   .cinematic-header .main-nav {
