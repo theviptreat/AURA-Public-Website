@@ -189,9 +189,6 @@ export function buildLocalizedDocument(template, route, locale) {
   if (route === '/advance-cricket-match-prediction') {
     return html.replace('<div id="root"></div>', '<div id="root">' + buildAdvancePredictionMarkup(locale) + '</div>');
   }
-  if (route === '/') {
-    return html.replace('<div id="root"></div>', '<div id="root"><div class="container info-note notification-reminder"><strong>' + escapeHtml(locale === 'hi' ? 'AURA की एडवांस प्रेडिक्शन्स और लाइव मैच अपडेट्स पाने के लिए, कृपया सभी ज़रूरी notifications हमेशा ON रखें।' : 'To receive AURA’s advance predictions and live match updates, please keep all essential notifications enabled.') + '</strong></div></div>');
-  }
   return route === '/' ? html : html.replace(/<link id="hero-image-preload"[^>]*>\s*/, '');
 }
 
