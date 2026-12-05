@@ -40,3 +40,49 @@ export function getArticleSeoMetadata(article, locale = 'en') {
     image: typeof localizedArticle?.coverImage === 'string' ? localizedArticle.coverImage : '',
   });
 }
+
+
+/**
+ * Structured data for the permanent live and advance prediction pages.
+ * Keep this limited to page identity and navigation; predictions are not
+ * represented as guaranteed outcomes or live event data.
+ */
+export function getPredictionStructuredData({ origin, pathname, locale, title, description }) {
+  const resolved = resolveLocalizedPath(pathname);
+  const pageUrl = new URL(localizePath(resolved.pathname, locale), origin).href;
+  const homeUrl = new URL(localizePath('/', locale), origin).href;
+  const pageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const siteUrl = new URL('/', origin).href;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        '@id': `${siteUrl}#website`,
+        url: siteUrl,
+        name: 'AURA Sports',
+        inLanguage: locale === 'hi' ? 'hi-IN' : 'en',
+      },
+      {
+        '@type': 'WebPage',
+        '@id': pageId,
+        url: pageUrl,
+        name: title,
+        description,
+        inLanguage: locale === 'hi' ? 'hi-IN' : 'en',
+        isPartOf: { '@id': `${siteUrl}#website` },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': breadcrumbId,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: locale === 'hi' ? 'होम' : 'Home', item: homeUrl },
+          { '@type': 'ListItem', position: 2, name: title, item: pageUrl },
+        ],
+      },
+    ],
+  };
+}
