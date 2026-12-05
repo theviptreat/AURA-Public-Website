@@ -275,11 +275,11 @@ function AdvanceCricketMatchPredictionPage({ locale }) {
     <section className="container legal-content live-prediction-content">
       <div className="info-copy">
         <h2>{intro.heading[index]}</h2>
-        {intro.paragraphs[index].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {intro.paragraphs.map((paragraph) => <p key={paragraph[index]}>{paragraph[index]}</p>)}
       </div>
       {advancePredictionPage.sections.map((section) => <section className="legal-section" key={section.heading[index]}>
         <h2>{section.heading[index]}</h2>
-        {section.paragraphs[index].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        {section.paragraphs.map((paragraph) => <p key={paragraph[index]}>{paragraph[index]}</p>)}
       </section>)}
       <section className="info-note notification-reminder"><strong>{advancePredictionPage.notificationReminder[index]}</strong></section>
       <section className="info-note">
