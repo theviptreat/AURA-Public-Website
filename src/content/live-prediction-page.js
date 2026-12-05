@@ -1,7 +1,7 @@
 const livePredictionPage = {
   meta: {
     en: { title: 'Live Cricket Match Prediction & Analysis | AURA Sports', description: 'Explore live cricket match predictions with human-researched analysis, match situations, patterns and in-play insights from AURA Sports.' },
-    hi: { title: 'Live Cricket Match Prediction & Analysis | AURA Sports', description: 'AURA Sports के साथ लाइव क्रिकेट मैच प्रेडिक्शन, मैच की स्थिति, खेल के पैटर्न और मैच के दौरान किए गए मानवीय शोध पर आधारित विश्लेषण को समझें।' },
+    hi: { title: 'लाइव क्रिकेट मैच प्रेडिक्शन और विश्लेषण | AURA Sports', description: 'AURA Sports के साथ लाइव क्रिकेट मैच प्रेडिक्शन, मैच की स्थिति, खेल के पैटर्न और मैच के दौरान किए गए मानवीय शोध पर आधारित विश्लेषण को समझें।' },
   },
   hero: {
     eyebrow: ['LIVE MATCH INSIGHT', 'लाइव मैच की समझ'],
