@@ -7,6 +7,7 @@ on:
       - main
       - feature/webapp-desktop-showcase
       - chore/update-contact-email-addresses
+      - seo/homepage-keyword-optimization
   pull_request:
     branches:
       - main

@@ -496,7 +496,7 @@ export default function App() {
   const locale = resolvedRoute.locale;
   const path = resolvedRoute.pathname;
   const metadata = {
-    '/': [['AURA Sports — Beyond the Game', 'Explore cricket insights, match analysis and team-researched cricket predictions from AURA Sports, shaped by skill, strategy, research and patience.'], ['AURA Sports — खेल से कहीं आगे', 'AURA Sports के साथ क्रिकेट की गहरी समझ, मैच विश्लेषण और टीम द्वारा शोध पर आधारित क्रिकेट पूर्वानुमान जानें।']],
+    '/': [['AURA Sports – Live & Advance Cricket Match Predictions', 'Explore human-researched cricket match analysis, advance match predictions and in-play live match predictions with AURA Sports. Beyond the Game.'], ['AURA Sports – लाइव और एडवांस क्रिकेट मैच प्रेडिक्शन', 'AURA Sports के साथ क्रिकेट मैच विश्लेषण, एडवांस मैच प्रेडिक्शन और मैच के दौरान लाइव प्रेडिक्शन का अनुभव करें।']],
     '/about': [['About AURA — Beyond the Game', 'Discover AURA’s perspective on cricket, shaped by skill, strategy, observation, research and patience.'], ['AURA के बारे में — खेल से कहीं आगे', 'कौशल, रणनीति, निरीक्षण, शोध और धैर्य से बने क्रिकेट के प्रति AURA के नज़रिए को जानें।']],
     '/contact': [['Contact & Help | AURA Sports', 'Find information about contacting AURA Sports and getting support.'], ['संपर्क और सहायता | AURA Sports', 'AURA Sports से संपर्क और सहायता पाने की जानकारी।']],
     '/privacy-policy': [['Privacy Policy | AURA Sports', 'Read the AURA Sports website privacy policy.'], ['गोपनीयता नीति | AURA Sports', 'AURA Sports वेबसाइट की गोपनीयता नीति पढ़ें।']],
