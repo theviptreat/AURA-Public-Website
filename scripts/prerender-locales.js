@@ -3,6 +3,7 @@ import path from 'node:path';
 import { localizeStory } from '../src/i18n/localized-content.js';
 import livePredictionPage, { advancePredictionPage } from '../src/content/live-prediction-page.js';
 import { getPredictionStructuredData } from '../src/i18n/seo.js';
+import { createStaticPageRenderer } from './render-static-pages.js';
 
 const routes = {
   '/': {
@@ -153,38 +154,41 @@ function buildAdvancePredictionMarkup(locale) {
   ].join('');
 }
 
-export function buildLocalizedDocument(template, route, locale) {
+export function buildLocalizedDocument(template, route, locale, renderedMarkup = '') {
   const page = routes[route]?.[locale];
-  if (!page) throw new Error(`Unsupported localized route: ${locale} ${route}`);
+  if (!page) throw new Error('Unsupported localized route: ' + locale + ' ' + route);
   const [title, description] = page;
   const lang = locale === 'hi' ? 'hi-IN' : 'en';
   const localeTag = locale === 'hi' ? 'hi_IN' : 'en_US';
   const origin = 'https://aurasports.in';
-  const localizedPath = `/${locale}${route === '/' ? '' : route}`;
+  const localizedPath = '/' + locale + (route === '/' ? '' : route);
   const canonical = new URL(localizedPath, origin).href;
-  const alternateEn = new URL(`/en${route === '/' ? '' : route}`, origin).href;
-  const alternateHi = new URL(`/hi${route === '/' ? '' : route}`, origin).href;
+  const alternateEn = new URL('/en' + (route === '/' ? '' : route), origin).href;
+  const alternateHi = new URL('/hi' + (route === '/' ? '' : route), origin).href;
   const headMetadata = [
-    `<link rel="canonical" href="${canonical}" />`,
-    `<link rel="alternate" hreflang="en" href="${alternateEn}" />`,
-    `<link rel="alternate" hreflang="hi" href="${alternateHi}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${alternateEn}" />`,
-    `<meta property="og:title" content="${escapeHtml(title)}" />`,
-    `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    '<link rel="canonical" href="' + canonical + '" />',
+    '<link rel="alternate" hreflang="en" href="' + alternateEn + '" />',
+    '<link rel="alternate" hreflang="hi" href="' + alternateHi + '" />',
+    '<link rel="alternate" hreflang="x-default" href="' + alternateEn + '" />',
+    '<meta property="og:title" content="' + escapeHtml(title) + '" />',
+    '<meta property="og:description" content="' + escapeHtml(description) + '" />',
     '<meta property="og:type" content="website" />',
-    `<meta property="og:url" content="${canonical}" />`,
-    `<meta property="og:locale" content="${localeTag}" />`,
+    '<meta property="og:url" content="' + canonical + '" />',
+    '<meta property="og:locale" content="' + localeTag + '" />',
     '<meta property="og:site_name" content="AURA Sports" />',
     '<meta name="twitter:card" content="summary" />',
-    `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
-    `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+    '<meta name="twitter:title" content="' + escapeHtml(title) + '" />',
+    '<meta name="twitter:description" content="' + escapeHtml(description) + '" />',
   ].join('\n    ');
-  const html = template
-    .replace('<html lang="en">', `<html lang="${lang}">`)
-    .replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`)
-    .replace(/<meta name="description" content="[^"]*"\s*\/>/, `<meta name="description" content="${escapeHtml(description)}" />`)
-    .replace('</head>', `  ${headMetadata}\n  </head>`);
-  if (route === '/live-cricket-match-prediction' || route === '/advance-cricket-match-prediction') {
+  let html = template
+    .replace('<html lang="en">', '<html lang="' + lang + '">')
+    .replace(/<title>[^<]*<\/title>/, '<title>' + escapeHtml(title) + '</title>')
+    .replace(/<meta name="description" content="[^"]*"\s*\/>/, '<meta name="description" content="' + escapeHtml(description) + '" />')
+    .replace('</head>', '  ' + headMetadata + '\n  </head>');
+
+  const isPredictionPage = route === '/live-cricket-match-prediction'
+    || route === '/advance-cricket-match-prediction';
+  if (isPredictionPage) {
     const structuredData = getPredictionStructuredData({
       origin,
       pathname: localizedPath,
@@ -193,33 +197,33 @@ export function buildLocalizedDocument(template, route, locale) {
       description,
     });
     const jsonLd = JSON.stringify(structuredData).replaceAll('<', '\\u003c');
-    const pageTitle = title;
     const breadcrumb = [
       '<nav class="breadcrumbs prediction-breadcrumbs container" aria-label="',
       locale === 'hi' ? 'पेज का रास्ता' : 'Breadcrumb',
       '"><a href="/', locale, '">', locale === 'hi' ? 'होम' : 'Home',
-      '</a><span>/</span><span aria-current="page">', escapeHtml(pageTitle), '</span></nav>',
+      '</a><span>/</span><span aria-current="page">', escapeHtml(title), '</span></nav>',
     ].join('');
-    const pageMarkup = route === '/live-cricket-match-prediction'
-      ? buildLivePredictionMarkup(locale)
-      : buildAdvancePredictionMarkup(locale);
-    return html.replace(
-      '<div id="root"></div>',
-      '<div id="root"><script type="application/ld+json">' + jsonLd + '</script>' + breadcrumb + pageMarkup + '</div>',
-    );
+    renderedMarkup = renderedMarkup.replace('</header>', '</header><script type="application/ld+json">' + jsonLd + '</script>' + breadcrumb);
   }
-  return route === '/' ? html : html.replace(/<link id="hero-image-preload"[^>]*>\s*/, '');
+  return html.replace('<div id="root"></div>', '<div id="root">' + renderedMarkup + '</div>');
 }
 
 export async function prerenderLocalizedRoutes() {
   const template = await readFile('dist/index.html', 'utf8');
-  for (const [route, translations] of Object.entries(routes)) {
-    for (const locale of Object.keys(translations)) {
-      const routePath = route === '/' ? locale : path.join(locale, route.slice(1));
-      const outputDir = path.join('dist', routePath);
-      await mkdir(outputDir, { recursive: true });
-      await writeFile(path.join(outputDir, 'index.html'), buildLocalizedDocument(template, route, locale));
+  const renderer = await createStaticPageRenderer();
+  try {
+    for (const [route, translations] of Object.entries(routes)) {
+      for (const locale of Object.keys(translations)) {
+        const renderedMarkup = await renderer.render(route, locale);
+        const routePath = route === '/' ? locale : path.join(locale, route.slice(1));
+        const outputDir = path.join('dist', routePath);
+        await mkdir(outputDir, { recursive: true });
+        await writeFile(path.join(outputDir, 'index.html'), buildLocalizedDocument(template, route, locale, renderedMarkup));
+      }
     }
+    await writeFile('dist/index.html', await readFile('dist/en/index.html', 'utf8'));
+  } finally {
+    await renderer.close();
   }
 }
 
