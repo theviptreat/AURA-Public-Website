@@ -3,7 +3,7 @@ import { AdditionalPage } from './InfoPages';
 import { getLocaleSwitchPath, localizePath, resolveLocalizedPath } from './i18n/locale';
 import { localizeStory } from './i18n/localized-content';
 import { getNewsCategories } from './content/news-categories.js';
-import { getLocalizedSeoUrls, getOpenGraphLocale } from './i18n/seo';
+import { getLocalizedSeoUrls, getOpenGraphLocale, getPredictionStructuredData } from './i18n/seo';
 import { homepageAd, footerAd } from './content/site-config.js';
 
 const tr = (locale, en, hi) => locale === 'hi' ? hi : en;
@@ -562,5 +562,25 @@ export default function App() {
   if (path === '/') page = <HomePage locale={locale} />;
   else page = <AdditionalPage path={path} locale={locale} />;
 
-  return <><Header locale={locale} currentPath={path} currentSearch={window.location.search} currentHash={window.location.hash} />{page}{path !== '/' && <PageNavigation locale={locale} />}<Footer locale={locale} showFooterAd={path === '/'} /></>;
+  const isPredictionPage = path === '/live-cricket-match-prediction' || path === '/advance-cricket-match-prediction';
+  const structuredData = isPredictionPage
+    ? getPredictionStructuredData({
+        origin: window.location.origin,
+        pathname: window.location.pathname,
+        locale,
+        title: pageMetadata.title,
+        description: pageMetadata.description,
+      })
+    : null;
+
+  return <>
+    <Header locale={locale} currentPath={path} currentSearch={window.location.search} currentHash={window.location.hash} />
+    {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />}
+    {isPredictionPage && <nav className="breadcrumbs prediction-breadcrumbs container" aria-label={tr(locale, 'Breadcrumb', 'पेज का रास्ता')}>
+      <a href={localizePath('/', locale)}>{tr(locale, 'Home', 'होम')}</a><span>/</span><span aria-current="page">{pageMetadata.title}</span>
+    </nav>}
+    {page}
+    {path !== '/' && <PageNavigation locale={locale} />}
+    <Footer locale={locale} showFooterAd={path === '/'} />
+  </>;
 }
