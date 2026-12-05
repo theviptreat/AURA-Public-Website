@@ -4,8 +4,8 @@ import { localizeStory } from '../src/i18n/localized-content.js';
 
 const routes = {
   '/': {
-    en: ['AURA Sports — Beyond the Game', 'Explore cricket insights, match analysis and team-researched cricket predictions from AURA Sports, shaped by skill, strategy, research and patience.'],
-    hi: ['AURA Sports — खेल से कहीं आगे', 'AURA Sports के साथ क्रिकेट की गहरी समझ, मैच विश्लेषण और टीम द्वारा शोध पर आधारित क्रिकेट पूर्वानुमान जानें।'],
+    en: ['AURA Sports – Live & Advance Cricket Match Predictions', 'Explore human-researched cricket match analysis, advance match predictions and in-play live match predictions with AURA Sports. Beyond the Game.'],
+    hi: ['AURA Sports – लाइव और एडवांस क्रिकेट मैच प्रेडिक्शन', 'AURA Sports के साथ क्रिकेट मैच विश्लेषण, एडवांस मैच प्रेडिक्शन और मैच के दौरान लाइव प्रेडिक्शन का अनुभव करें।'],
   },
   '/about': {
     en: ['About AURA — Beyond the Game', 'Discover AURA’s perspective on cricket, shaped by skill, strategy, observation, research and patience.'],
