@@ -38,6 +38,7 @@ const livePredictionPage = {
       ],
     },
   ],
+  notificationReminder: ['To receive AURA’s advance predictions and live match updates, please keep all essential notifications enabled.', 'AURA की एडवांस प्रेडिक्शन्स और लाइव मैच अपडेट्स पाने के लिए, कृपया सभी ज़रूरी notifications हमेशा ON रखें।'],
   closing: {
     heading: ['Explore AURA Sports', 'AURA Sports को जानें'],
     paragraphs: ['Discover a deeper perspective on cricket, with advance match insights and in-play live analysis in one place.', 'क्रिकेट को एक गहरे नज़रिए से समझें—जहाँ एडवांस मैच की जानकारी और मैच के दौरान लाइव विश्लेषण एक ही जगह मिलते हैं।'],
@@ -45,3 +46,59 @@ const livePredictionPage = {
   },
 };
 export default livePredictionPage;
+
+
+export const advancePredictionPage = {
+  meta: {
+    en: { title: 'Advance Cricket Match Prediction & Analysis | AURA Sports', description: 'Explore advance cricket match predictions with human-researched team analysis, player form, match conditions and pre-match insights from AURA Sports.' },
+    hi: { title: 'एडवांस क्रिकेट मैच प्रेडिक्शन और विश्लेषण | AURA Sports', description: 'AURA Sports के साथ टीम के प्रदर्शन, खिलाड़ियों की फॉर्म, मैच की परिस्थितियों और मैच से पहले के मानवीय शोध पर आधारित एडवांस क्रिकेट मैच प्रेडिक्शन समझें।' },
+  },
+  hero: {
+    eyebrow: ['BEFORE THE FIRST BALL', 'पहली गेंद से पहले'],
+    title: ['Advance Cricket Match Prediction & Pre-Match Analysis', 'एडवांस क्रिकेट मैच प्रेडिक्शन और मैच से पहले का विश्लेषण'],
+    description: ['A considered perspective on the teams, players and conditions that shape a match before it begins.', 'मैच शुरू होने से पहले टीमों, खिलाड़ियों और परिस्थितियों को समझने का एक विचारशील नज़रिया।'],
+  },
+  intro: {
+    heading: ['A Deeper Perspective Before the Match', 'मैच से पहले एक गहरा नज़रिया'],
+    paragraphs: [
+      ['A match begins long before the first ball is bowled. Team combinations, recent performances, venue conditions and the context of a fixture can all help shape a pre-match view.', 'मैच की शुरुआत पहली गेंद से बहुत पहले हो जाती है। टीम का संयोजन, हालिया प्रदर्शन, मैदान की परिस्थितियां और मुकाबले का संदर्भ—ये सभी मैच से पहले की समझ बनाने में मदद करते हैं।'],
+      ['AURA brings these details together through observation, cricket knowledge and human research to develop advance match insights. The aim is to understand the possibilities, not to promise a particular result.', 'AURA निरीक्षण, क्रिकेट की समझ और मानवीय शोध के ज़रिए इन पहलुओं को साथ रखकर एडवांस मैच इनसाइट्स तैयार करता है। उद्देश्य संभावनाओं को समझना है, किसी निश्चित परिणाम का वादा करना नहीं।'],
+    ],
+  },
+  sections: [
+    {
+      heading: ['What Goes Into Advance Match Analysis?', 'एडवांस मैच विश्लेषण में किन बातों पर ध्यान दिया जाता है?'],
+      paragraphs: [
+        ['Our pre-match perspective may consider recent team form, head-to-head records, likely team combinations, player performances, pitch and venue characteristics, playing conditions and the wider match context.', 'हमारा मैच से पहले का विश्लेषण टीमों की हालिया फॉर्म, आपसी मुकाबलों के रिकॉर्ड, संभावित टीम संयोजन, खिलाड़ियों के प्रदर्शन, पिच और मैदान की विशेषताओं, खेलने की परिस्थितियों और मुकाबले के व्यापक संदर्भ को ध्यान में रख सकता है।'],
+        ['No single statistic tells the whole story. These factors are considered together to build a more balanced understanding of how a match could unfold.', 'कोई एक आंकड़ा पूरी कहानी नहीं बताता। मैच किस तरह आगे बढ़ सकता है, इसकी संतुलित समझ बनाने के लिए इन सभी पहलुओं को साथ में देखा जाता है।'],
+      ],
+    },
+    {
+      heading: ['Human-Researched Cricket Insights', 'मानवीय शोध पर आधारित क्रिकेट की समझ'],
+      paragraphs: [
+        ['AURA’s advance cricket insights are researched and curated by people, not generated as AI predictions. Cricket knowledge, observation and considered analysis guide the way each match is assessed.', 'AURA की एडवांस क्रिकेट इनसाइट्स लोगों द्वारा शोध और चयन के आधार पर तैयार की जाती हैं; ये AI द्वारा बनाई गई भविष्यवाणियां नहीं हैं। हर मैच का आकलन क्रिकेट की समझ, निरीक्षण और विचारपूर्ण विश्लेषण के आधार पर किया जाता है।'],
+        ['Every fixture brings a different combination of teams and conditions. Our analysis reflects the information available at the time and may change when relevant match details change.', 'हर मुकाबले में टीमों और परिस्थितियों का संयोजन अलग होता है। हमारा विश्लेषण उस समय उपलब्ध जानकारी पर आधारित होता है और मैच से जुड़ी अहम जानकारी बदलने पर इसमें बदलाव हो सकता है।'],
+      ],
+    },
+    {
+      heading: ['Understanding Match Winner Possibilities', 'मैच के संभावित विजेता को समझना'],
+      paragraphs: [
+        ['A match winner prediction involves more than comparing team names or past results. Team balance, player form, venue conditions, recent performances and the context of the fixture all contribute to the overall picture.', 'Match winner prediction में सिर्फ टीमों के नाम या पुराने नतीजों की तुलना करना काफी नहीं है। टीम का संतुलन, खिलाड़ियों की फॉर्म, मैदान की परिस्थितियां, हालिया प्रदर्शन और मुकाबले का संदर्भ—ये सभी पूरी तस्वीर बनाने में योगदान देते हैं।'],
+        ['AURA considers these elements together while recognising that conditions can change and cricket remains unpredictable.', 'AURA इन सभी पहलुओं को साथ रखकर आकलन करता है, साथ ही यह भी मानता है कि परिस्थितियां बदल सकती हैं और क्रिकेट अनिश्चित खेल है।'],
+      ],
+    },
+    {
+      heading: ['Prediction Limitations & Disclaimer', 'प्रेडिक्शन की सीमाएं और अस्वीकरण'],
+      paragraphs: [
+        ['Advance analysis is based on information available before the match. Final playing XIs, toss decisions, weather and other late developments may affect the match outlook. No prediction or analysis can guarantee a match result.', 'एडवांस विश्लेषण मैच से पहले उपलब्ध जानकारी पर आधारित होता है। अंतिम playing XI, टॉस का फैसला, मौसम और अन्य आखिरी समय के बदलाव मैच की संभावनाओं को प्रभावित कर सकते हैं। कोई भी प्रेडिक्शन या विश्लेषण मैच के परिणाम की गारंटी नहीं देता।'],
+        ['Cricket can take an unexpected turn. AURA provides a researched perspective for information and engagement, not an assurance of success.', 'क्रिकेट कभी भी अप्रत्याशित मोड़ ले सकता है। AURA जानकारी और खेल को बेहतर समझने के लिए शोध पर आधारित नज़रिया देता है, सफलता का आश्वासन नहीं।'],
+      ],
+    },
+  ],
+  notificationReminder: ['To receive AURA’s advance predictions and live match updates, please keep all essential notifications enabled.', 'AURA की एडवांस प्रेडिक्शन्स और लाइव मैच अपडेट्स पाने के लिए, कृपया सभी ज़रूरी notifications हमेशा ON रखें।'],
+  closing: {
+    heading: ['Explore AURA Sports', 'AURA Sports को जानें'],
+    paragraphs: ['Discover advance match insights and in-play live analysis in one place with AURA Sports.', 'AURA Sports के साथ एडवांस मैच इनसाइट्स और मैच के दौरान लाइव विश्लेषण एक ही जगह जानें।'],
+    cta: ['EXPLORE AURA', 'AURA देखें'],
+  },
+};
